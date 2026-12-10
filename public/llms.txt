@@ -24,4 +24,6 @@ npm install && npm run dev
 ## Links
 
 - [README](https://github.com/sharmadhiraj/streaky-todo/blob/main/README.md)
+- [App Store](https://apps.apple.com/us/app/streaky-todo-habit-tracker/id6841301164)
+- [Google Play](https://play.google.com/store/apps/details?id=np.com.dhirajsharma.streaky_todo)
 - [Live app](https://sharmadhiraj.github.io/streaky-todo/)

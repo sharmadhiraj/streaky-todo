@@ -16,6 +16,15 @@ Track daily or weekly goals and keep your streaks going. Runs entirely in the br
 - JSON export and import for backups
 - Light and dark theme (follows your system)
 
+## Mobile apps
+
+Prefer a native app? Streaky is also on the stores.
+
+| | |
+|---|---|
+| **[App Store](https://apps.apple.com/us/app/streaky-todo-habit-tracker/id6841301164)** | iPhone and iPad |
+| **[Google Play](https://play.google.com/store/apps/details?id=np.com.dhirajsharma.streaky_todo)** | Android |
+
 ## How streaks work
 
 | Goal   | Streak counts                       | A streak breaks when                      |
