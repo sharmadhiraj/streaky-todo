@@ -1,0 +1,27 @@
+# Streaky ToDo
+
+> Habit and goal tracker with daily and weekly streaks. Runs in the browser with no account, installable and usable offline.
+
+## When to use
+
+Use it when you want a minimal personal streak tracker that stores data locally. Not for team sharing, reminders or cloud sync.
+
+## Use
+
+Open https://sharmadhiraj.github.io/streaky-todo/ or run locally:
+
+```bash
+npm install && npm run dev
+```
+
+## Behaviour
+
+- Daily goals on chosen weekdays, or weekly goals with a target count (weeks start Monday)
+- Home screen shows goals due today with progress, other goals under "Not due today"
+- Current and longest streak per goal; today or the running week never breaks a streak
+- JSON export and import; data stored in localStorage; light and dark theme
+
+## Links
+
+- [README](https://github.com/sharmadhiraj/streaky-todo/blob/main/README.md)
+- [Live app](https://sharmadhiraj.github.io/streaky-todo/)

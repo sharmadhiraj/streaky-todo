@@ -8,6 +8,7 @@ Track daily or weekly goals and keep your streaks going. Runs entirely in the br
 
 ## Features
 
+- A today view: goals due today with progress, the rest under "Not due today"
 - Daily goals on the weekdays you choose, or weekly goals with a target count
 - Mark today or yesterday from the list, or any past day from the history grid
 - Current and longest streak per goal
@@ -29,6 +30,10 @@ Updating a past day recalculates the streak.
 
 Everything is stored in your browser's `localStorage`. Clearing site data deletes it, so use **Export** now and then.
 Data from the first version of the app is migrated automatically.
+
+## License
+
+MIT
 
 ## Development
 
