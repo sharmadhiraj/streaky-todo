@@ -42,10 +42,7 @@ const App = () => {
         <main className="container">
             <header className="app-header">
                 <span className="logo" aria-hidden="true">🔥</span>
-                <div>
-                    <h1>Streaky ToDo</h1>
-                    <p className="subtitle">Daily and weekly goals with streak tracking.</p>
-                </div>
+                <h1>Streaky ToDo</h1>
                 {!editing && <BackupControls todos={todos} onImport={importTodos} onMessage={(message) => show({message})}/>}
             </header>
 

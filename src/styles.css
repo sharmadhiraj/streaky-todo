@@ -551,3 +551,61 @@ button.link {
         transition: none !important;
     }
 }
+
+.summary {
+    margin-bottom: 16px;
+}
+
+.summary p {
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+.summary progress {
+    width: 100%;
+    height: 6px;
+    appearance: none;
+    border: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--cell);
+}
+
+.summary progress::-webkit-progress-bar {
+    background: var(--cell);
+}
+
+.summary progress::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.summary progress::-moz-progress-bar {
+    background: var(--accent);
+}
+
+.group-title {
+    margin: 28px 0 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.more {
+    margin: 16px 0;
+}
+
+.more summary {
+    cursor: pointer;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

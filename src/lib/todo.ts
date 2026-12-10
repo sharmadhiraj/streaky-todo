@@ -1,4 +1,4 @@
-import {formatLocalDate, isISODate, type ISODate, today} from "./dates";
+import {formatLocalDate, isISODate, type ISODate, today, weekDates, weekdayIndex} from "./dates";
 
 export type Frequency = "daily" | "weekly";
 
@@ -85,4 +85,13 @@ export const parseTodos = (value: unknown): Todo[] => {
 export const mergeTodos = (current: Todo[], incoming: Todo[]): Todo[] => {
     const incomingIds = new Set(incoming.map((todo) => todo.id));
     return [...incoming, ...current.filter((todo) => !incomingIds.has(todo.id))];
+};
+
+export const isDoneOn = (todo: Todo, date: ISODate): boolean => todo.completedDates.includes(date);
+
+/** A daily goal is due on its tracked weekdays, a weekly goal until its target is reached this week. */
+export const isDueToday = (todo: Todo, now: ISODate): boolean => {
+    if (isDoneOn(todo, now)) return true;
+    if (todo.frequency === "daily") return todo.weekdays.includes(weekdayIndex(now));
+    return weekDates(now).filter((date) => isDoneOn(todo, date)).length < todo.weeklyGoal;
 };

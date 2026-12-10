@@ -1,6 +1,6 @@
 import {useState} from "react";
 import type {ISODate} from "../lib/dates";
-import {createTodo, type Todo} from "../lib/todo";
+import {createTodo, isDoneOn, isDueToday, type Todo} from "../lib/todo";
 import TodoCard from "./TodoCard";
 
 interface TodoListProps {
@@ -20,10 +20,17 @@ const EXAMPLES = [
 const TodoList = ({todos, now, onAdd, onEdit, onToggleDate}: TodoListProps) => {
     const [showCompleted, setShowCompleted] = useState(false);
     const ongoingCount = todos.filter((todo) => !todo.completed).length;
-    const doneToday = (todo: Todo) => todo.completedDates.includes(now);
-    const visible = todos
-        .filter((todo) => todo.completed === showCompleted)
-        .sort((a, b) => (showCompleted ? 0 : Number(doneToday(a)) - Number(doneToday(b))));
+    const visible = todos.filter((todo) => todo.completed === showCompleted);
+    const due = showCompleted ? [] : visible.filter((todo) => isDueToday(todo, now));
+    const later = showCompleted ? [] : visible.filter((todo) => !isDueToday(todo, now));
+    const doneCount = due.filter((todo) => isDoneOn(todo, now)).length;
+    const renderCards = (items: Todo[]) => (
+        <ul className="todo-list">
+            {items.map((todo) => (
+                <TodoCard key={todo.id} todo={todo} now={now} onEdit={onEdit} onToggleDate={onToggleDate}/>
+            ))}
+        </ul>
+    );
 
     return (
         <section>
@@ -41,13 +48,23 @@ const TodoList = ({todos, now, onAdd, onEdit, onToggleDate}: TodoListProps) => {
                 </button>
             </div>
 
-            {visible.length > 0 ? (
-                <ul className="todo-list">
-                    {visible.map((todo) => (
-                        <TodoCard key={todo.id} todo={todo} now={now} onEdit={onEdit} onToggleDate={onToggleDate}/>
-                    ))}
-                </ul>
-            ) : showCompleted || todos.length > 0 ? (
+            {showCompleted && visible.length > 0 && renderCards(visible)}
+            {due.length > 0 && (
+                <>
+                    <div className="summary">
+                        <p>{doneCount === due.length ? "All done for today 🎉" : `${doneCount} of ${due.length} done today`}</p>
+                        <progress max={due.length} value={doneCount} aria-label="Progress today"/>
+                    </div>
+                    {renderCards(due)}
+                </>
+            )}
+            {later.length > 0 && (
+                <>
+                    <h3 className="group-title">Not due today</h3>
+                    {renderCards(later)}
+                </>
+            )}
+            {visible.length > 0 ? null : showCompleted || todos.length > 0 ? (
                 <p className="empty">{showCompleted ? "No completed items yet." : "All goals are completed. Add a new one to keep going."}</p>
             ) : (
                 <div className="empty">

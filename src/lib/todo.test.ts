@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {ALL_WEEKDAYS, createTodo, mergeTodos, parseTodo, parseTodos} from "./todo";
+import {ALL_WEEKDAYS, createTodo, isDueToday, mergeTodos, parseTodo, parseTodos} from "./todo";
 
 describe("parseTodo", () => {
     it("rejects values without id or title", () => {
@@ -42,5 +42,24 @@ describe("parseTodo dates", () => {
         const base = {id: "1", title: "T"};
         expect(parseTodo({...base, startDate: "0001-01-01"})?.startDate).not.toBe("0001-01-01");
         expect(parseTodo({...base, startDate: "2999-01-01"})?.startDate).not.toBe("2999-01-01");
+    });
+});
+
+describe("isDueToday", () => {
+    const monday = "2026-12-07";
+
+    it("follows tracked weekdays for daily goals", () => {
+        expect(isDueToday(createTodo({weekdays: [0]}), monday)).toBe(true);
+        expect(isDueToday(createTodo({weekdays: [1]}), monday)).toBe(false);
+    });
+
+    it("keeps a goal due once it was done today", () => {
+        expect(isDueToday(createTodo({weekdays: [1], completedDates: [monday]}), monday)).toBe(true);
+    });
+
+    it("stops a weekly goal being due after the target is met", () => {
+        const weekly = createTodo({frequency: "weekly", weeklyGoal: 2, completedDates: ["2026-12-07", "2026-12-08"]});
+        expect(isDueToday(weekly, "2026-12-09")).toBe(false);
+        expect(isDueToday({...weekly, weeklyGoal: 3}, "2026-12-09")).toBe(true);
     });
 });

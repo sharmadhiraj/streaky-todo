@@ -2,7 +2,7 @@ import {useState} from "react";
 import {addDays, WEEKDAY_NAMES} from "../lib/dates";
 import type {ISODate} from "../lib/dates";
 import {calculateStreak} from "../lib/streak";
-import type {Todo} from "../lib/todo";
+import {isDoneOn, type Todo} from "../lib/todo";
 import Heatmap from "./Heatmap";
 import WeekStrip from "./WeekStrip";
 
@@ -29,7 +29,7 @@ const TodoCard = ({todo, now, onEdit, onToggleDate}: TodoCardProps) => {
     const [showHistory, setShowHistory] = useState(false);
     const yesterday = addDays(now, -1);
     const streak = calculateStreak(todo, now);
-    const isDone = (date: ISODate) => todo.completedDates.includes(date);
+    const isDone = (date: ISODate) => isDoneOn(todo, date);
     const toggle = (date: ISODate) => onToggleDate(todo.id, date);
 
     return (

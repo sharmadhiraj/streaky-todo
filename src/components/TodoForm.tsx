@@ -107,27 +107,30 @@ const TodoForm = ({todo, isNew, onSave, onDelete, onCancel}: TodoFormProps) => {
                 </fieldset>
             )}
 
-            <label>
-                Start date
-                <input type="date" value={startDate} min={MIN_DATE} max={today()} onChange={(e) => setStartDate(e.target.value)}/>
-            </label>
+            <details className="more">
+                <summary>More options</summary>
+                <label>
+                    Start date
+                    <input type="date" value={startDate} min={MIN_DATE} max={today()} onChange={(e) => setStartDate(e.target.value)}/>
+                </label>
 
-            <fieldset>
-                <legend>Status</legend>
-                <div className="segmented" role="radiogroup" aria-label="Status">
-                    {[false, true].map((value) => (
-                        <button
-                            type="button"
-                            key={String(value)}
-                            role="radio"
-                            aria-checked={completed === value}
-                            className={completed === value ? "selected" : ""}
-                            onClick={() => setCompleted(value)}>
-                            {value ? "Completed" : "Ongoing"}
-                        </button>
-                    ))}
-                </div>
-            </fieldset>
+                <fieldset>
+                    <legend>Status</legend>
+                    <div className="segmented" role="radiogroup" aria-label="Status">
+                        {[false, true].map((value) => (
+                            <button
+                                type="button"
+                                key={String(value)}
+                                role="radio"
+                                aria-checked={completed === value}
+                                className={completed === value ? "selected" : ""}
+                                onClick={() => setCompleted(value)}>
+                                {value ? "Completed" : "Ongoing"}
+                            </button>
+                        ))}
+                    </div>
+                </fieldset>
+            </details>
 
             {error && <p className="error" role="alert">{error}</p>}
 

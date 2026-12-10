@@ -20,7 +20,7 @@ const WeekStrip = ({todo, now, onToggle}: WeekStripProps) => {
             <div className="week-days">
                 {dates.map((date) => {
                     const isDone = done.has(date);
-                    const missed = !isDone && date < now && todo.frequency === "daily" && tracked.has(weekdayIndex(date));
+                    const missed = !isDone && date < now && date >= todo.startDate && todo.frequency === "daily" && tracked.has(weekdayIndex(date));
                     const classes = ["day", isDone && "done", date === now && "today", missed && "missed"];
                     const label = `${formatDisplayDate(date)}: ${isDone ? "done" : "not done"}`;
                     return (
