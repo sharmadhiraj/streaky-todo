@@ -1,17 +1,23 @@
-const IOS_URL = "https://apps.apple.com/us/app/streaky-todo-habit-tracker/id6841301164";
-const PLAY_URL = "https://play.google.com/store/apps/details?id=np.com.dhirajsharma.streaky_todo";
+const STORES = [
+    {platform: "iPhone and iPad", name: "App Store", url: "https://apps.apple.com/us/app/streaky-todo-habit-tracker/id6841301164"},
+    {platform: "Android", name: "Google Play", url: "https://play.google.com/store/apps/details?id=np.com.dhirajsharma.streaky_todo"},
+];
 
 const Footer = () => (
     <footer className="footer">
-        <p className="store-links">
-            Also on <a href={IOS_URL} target="_blank" rel="noreferrer">App Store</a>
-            {" · "}
-            <a href={PLAY_URL} target="_blank" rel="noreferrer">Google Play</a>
-        </p>
-        <p>
+        <p className="footer-lead">Take your streaks with you</p>
+        <div className="store-cards">
+            {STORES.map(({platform, name, url}) => (
+                <a key={name} className="store-card" href={url} target="_blank" rel="noreferrer">
+                    <span className="meta">{platform}</span>
+                    <strong>{name}</strong>
+                </a>
+            ))}
+        </div>
+        <p className="credit">
             Made by <a href="https://github.com/sharmadhiraj" target="_blank" rel="noreferrer">Dhiraj Sharma</a>
             {" · "}
-            <a href="https://github.com/sharmadhiraj/streaky-todo" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/sharmadhiraj/streaky-todo" target="_blank" rel="noreferrer">Open source on GitHub</a>
         </p>
     </footer>
 );
