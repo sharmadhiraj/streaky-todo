@@ -1,11 +1,13 @@
 import {useState} from "react";
-import BackupControls from "./components/BackupControls";
+import BackupMenu from "./components/BackupMenu";
 import Footer from "./components/Footer";
+import ThemeButton from "./components/ThemeButton";
 import Toast from "./components/Toast";
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
 import {useTodos} from "./hooks/useTodos";
 import {useToast} from "./hooks/useToast";
+import {useTheme} from "./hooks/useTheme";
 import {useToday} from "./hooks/useToday";
 import type {ISODate} from "./lib/dates";
 import {calculateStreak, isMilestone} from "./lib/streak";
@@ -15,6 +17,7 @@ const App = () => {
     const {todos, saveFailed, saveTodo, deleteTodo, toggleDate, importTodos} = useTodos();
     const {toast, show, dismiss} = useToast();
     const now = useToday();
+    const {theme, cycle} = useTheme();
     const [editing, setEditing] = useState<Todo | null>(null);
 
     const closeForm = () => setEditing(null);
@@ -43,7 +46,10 @@ const App = () => {
             <header className="app-header">
                 <span className="logo" aria-hidden="true">🔥</span>
                 <h1>Streaky ToDo</h1>
-                {!editing && <BackupControls todos={todos} onImport={importTodos} onMessage={(message) => show({message})}/>}
+                <div className="header-actions">
+                    <ThemeButton theme={theme} onCycle={cycle}/>
+                    {!editing && <BackupMenu todos={todos} onImport={importTodos} onMessage={(message) => show({message})}/>}
+                </div>
             </header>
 
             {saveFailed && (

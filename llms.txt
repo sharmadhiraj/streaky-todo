@@ -19,7 +19,7 @@ npm install && npm run dev
 - Daily goals on chosen weekdays, or weekly goals with a target count (weeks start Monday)
 - Home screen shows goals due today with progress, other goals under "Not due today"
 - Current and longest streak per goal; today or the running week never breaks a streak
-- JSON export and import; data stored in localStorage; light and dark theme
+- JSON export and import; data stored in localStorage; light and dark theme (system, light or dark switch)
 
 ## Links
 

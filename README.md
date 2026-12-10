@@ -13,8 +13,8 @@ Track daily or weekly goals and keep your streaks going. Runs entirely in the br
 - Mark today or yesterday from the list, or any past day from the history grid
 - Current and longest streak per goal
 - Start date, ongoing/completed status
-- JSON export and import for backups
-- Light and dark theme (follows your system)
+- JSON export and import for backups, from the menu in the header
+- Light and dark theme: follows your system, or switch with the header button
 
 ## Mobile apps
 
